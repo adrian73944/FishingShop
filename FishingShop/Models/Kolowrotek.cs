@@ -6,28 +6,25 @@ namespace FishingShop.Models
 {
    public class Kolowrotek : ProduktWedkarski
     {
-        public string RodzajKolowrotka { get; set; }
-        public int IloscLozysk { get; set; }
+        private int _iloscLozysk;
+        public int IloscLozysk { get { return _iloscLozysk; } set { if (value <= 0) throw new ArgumentException("Ilość łożysk musi być liczbą dodatnią!!!"); else _iloscLozysk = value; } }
         public string Przelozenie { get; set; }
-        public int Rozmiar { get; set; }
+        private int _rozmiar;
+        public int Rozmiar { get { return _rozmiar; } set { if (value <= 0) throw new ArgumentException("Rozmiar musi być liczbą dodatnią!!!"); else _rozmiar = value; } }
 
         public Kolowrotek(int id, string nazwa, decimal cena, string producent, int iloscMagazynowa,
-                            string rodzajKolowrotka, int iloscLozysk, string przelozenie, int rozmiar)
-            : base(id, nazwa, cena, producent, iloscMagazynowa)
+            int iloscLozysk, string przelozenie, int rozmiar, TypPolowu metodaPolowu)
+            : base(id, nazwa, cena, producent, iloscMagazynowa, metodaPolowu)
         {
-            RodzajKolowrotka = rodzajKolowrotka;
             IloscLozysk = iloscLozysk;
             Przelozenie = przelozenie;
             Rozmiar = rozmiar;
         }
 
-        public void WyswietlInformacjeKolowrotka()
+        public override string PobierzSpecyfikacje()
         {
-            WyswietlInformacje();
-            Console.WriteLine($"Rodzaj kołowrotka: {RodzajKolowrotka}");
-            Console.WriteLine($"Ilość łożysk: {IloscLozysk}");
-            Console.WriteLine($"Przełożenie: {Przelozenie}");
-            Console.WriteLine($"Rozmiar: {Rozmiar}");
+            return $"Ilość łożysk: {IloscLozysk}, Przełożenie: {Przelozenie}, Rozmiar: {Rozmiar}, Metoda połowu: {MetodaPolowu}";
         }
+       
     }
 }
