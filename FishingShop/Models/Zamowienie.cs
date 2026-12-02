@@ -27,6 +27,7 @@ namespace FishingShop.Models
             NumerParagonu = numerParagonu;
             DataZamowienia = dataZamowienia ?? DateTime.Now;
             PracownikID = pracownik.ID;
+            Pracownik = pracownik;
             Klient = klient;
             KlientID = klient?.ID;
             if(rabat.HasValue)

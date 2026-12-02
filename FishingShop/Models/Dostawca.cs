@@ -12,11 +12,11 @@ namespace FishingShop.Models
         private string _adres = string.Empty;
         public string Adres { get { return _adres; } set { if (string.IsNullOrWhiteSpace(value)) throw new ArgumentException("Adres nie może być pusty."); _adres = value; } }
         private string NIP = string.Empty;
-        public string Nip { get { return NIP; } set { if (string.IsNullOrWhiteSpace(value) && !System.Text.RegularExpressions.Regex.IsMatch(value, @"^\d{10}$")) throw new ArgumentException("Nieprawidłowy numer NIP."); NIP = value; } }
+        public string Nip { get { return NIP; } set { if (string.IsNullOrWhiteSpace(value) || !System.Text.RegularExpressions.Regex.IsMatch(value, @"^\d{10}$")) throw new ArgumentException("Nieprawidłowy numer NIP."); NIP = value; } }
         private string? _telefon = string.Empty;
-        public string? Telefon { get { return _telefon; } set { if (!string.IsNullOrWhiteSpace(value) && !System.Text.RegularExpressions.Regex.IsMatch(value, @"^\+?\d{9,15}$")) throw new ArgumentException("Nieprawidłowy numer telefonu."); _telefon = value; } }
+        public string? Telefon { get { return _telefon; } set { if (!string.IsNullOrWhiteSpace(value) || !System.Text.RegularExpressions.Regex.IsMatch(value, @"^\+?\d{9,15}$")) throw new ArgumentException("Nieprawidłowy numer telefonu."); _telefon = value; } }
         private string? _email = string.Empty;
-        public string? Email { get { return _email; } set { if (!string.IsNullOrWhiteSpace(value) && !System.Text.RegularExpressions.Regex.IsMatch(value, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) throw new ArgumentException("Nieprawidłowy adres e-mail."); _email = value; } }
+        public string? Email { get { return _email; } set { if (!string.IsNullOrWhiteSpace(value) || !System.Text.RegularExpressions.Regex.IsMatch(value, @"^[^@\s]+@[^@\s]+\.[^@\s]+$")) throw new ArgumentException("Nieprawidłowy adres e-mail."); _email = value; } }
 
         public Dostawca(int id, string nazwaFirmy, string adres, string nip, string? telefon = null, string? email = null)
         {
