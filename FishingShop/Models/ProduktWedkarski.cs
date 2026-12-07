@@ -6,11 +6,11 @@ namespace FishingShop.Models
 {
     public enum TypPolowu
     {
-        spinning,
-        feeder,
-        karpiarstwo,
-        spławik,
-        uniwersalne
+        Spinning,
+        Feeder,
+        Karpiarstwo,
+        Spławik,
+        Uniwersalne
     }
 
     public abstract class ProduktWedkarski
