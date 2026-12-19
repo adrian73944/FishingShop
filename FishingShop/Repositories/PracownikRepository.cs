@@ -24,7 +24,7 @@ namespace FishingShop.Repositories
 
             if (reader.Read())
             {
-                var typ = Enum.Parse<TypPracownika>(reader.GetString(5));
+                var typ = Enum.Parse<TypPracownika>(reader.GetString(5), ignoreCase: true);
                 return new Pracownik(
                     id: reader.GetInt32(0),
                     imie: reader.GetString(1),
